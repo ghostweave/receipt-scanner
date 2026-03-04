@@ -19,7 +19,14 @@ from pathlib import Path
 from PIL import Image, ImageDraw, ImageFont
 
 # ── Config ────────────────────────────────────────────────────────────────────
-FONT_PATH       = "/System/Library/Fonts/Courier.ttc"
+# NotoSansMonoCJK: full Unicode monospace — Latin + Japanese/Chinese/Korean
+# Falls back to Courier if not installed.
+_NOTO_CJK  = "/Users/synthweave/Library/Fonts/NotoSansMonoCJKjp-Regular.otf"
+_NOTO_BOLD = "/Users/synthweave/Library/Fonts/NotoSansMonoCJKjp-Bold.otf"
+_COURIER   = "/System/Library/Fonts/Courier.ttc"
+import os as _os
+FONT_PATH       = _NOTO_CJK  if _os.path.exists(_NOTO_CJK)  else _COURIER
+FONT_PATH_BOLD  = _NOTO_BOLD if _os.path.exists(_NOTO_BOLD) else _COURIER
 FONT_SIZE       = 28        # px — tight thermal-print feel
 FONT_SIZE_SMALL = 22
 LINE_SPACING    = 6         # extra px between lines
@@ -36,9 +43,9 @@ SHADOW_COLOR = (200, 198, 190)
 # ── Fonts ─────────────────────────────────────────────────────────────────────
 
 def load_fonts():
-    f_normal = ImageFont.truetype(FONT_PATH, FONT_SIZE)
-    f_bold   = ImageFont.truetype(FONT_PATH, FONT_SIZE, index=1)  # index 1 = Bold if available
-    f_small  = ImageFont.truetype(FONT_PATH, FONT_SIZE_SMALL)
+    f_normal = ImageFont.truetype(FONT_PATH,      FONT_SIZE)
+    f_bold   = ImageFont.truetype(FONT_PATH_BOLD, FONT_SIZE)
+    f_small  = ImageFont.truetype(FONT_PATH,      FONT_SIZE_SMALL)
     return f_normal, f_bold, f_small
 
 
